@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/calendario.css">
+    <title>Calendario Dinámico</title>
+</head>
+<body>
+
+  <div class="calendar-wrapper">
+    <h1 class="title">Calendario</h1>
+    
+<div class="calendar">
+<div class="calendar__info">
+<div class="calendar__btn" id="prev-month">&#9664;</div>
+<div class="calendar__header">
+<span class="calendar__month" id="month">Abril</span>
+<span class="calendar__year" id="year">2023</span>
+</div>
+<div class="calendar__btn" id="next-month">&#9654;</div>
+</div>
+      
+<div class="calendar-week">
+<div class="calendar__day">Lun</div>
+<div class="calendar__day">Mar</div>
+<div class="calendar__day">Mié</div>
+<div class="calendar__day">Jue</div>
+<div class="calendar__day">Vie</div>
+<div class="calendar__day">Sáb</div>
+<div class="calendar__day">Dom</div>
+</div>
+      
+<div class="calendar__dates" id="dates"></div>
+</div>
+</div>
+
+  <script src="./js/calendario.js"></script>
+</body>
+</html>

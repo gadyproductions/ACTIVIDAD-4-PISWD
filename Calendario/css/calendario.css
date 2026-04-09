@@ -1,0 +1,139 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body { 
+    font-family: Arial, Calibri, sans-serif;
+    display: flex; 
+    justify-content: center;
+    align-items: center; 
+    min-height: 100vh; 
+    background-color: #425b81;
+    color: #333;
+}
+
+.calendar-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.title {
+    font-size: 1.8rem; 
+    margin-bottom: 24px;
+    color: #a6a7a9;
+    letter-spacing: 1px;
+    
+}
+
+.calendar { 
+    width: 380px;
+    background: #ffffff;
+    border-radius: 16px; 
+    overflow: hidden; 
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.calendar__info { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 20px; 
+    background: #2c303a; 
+    color: #ffffff;
+}
+
+.calendar__header {
+    font-size: 1.2rem;
+    font-weight: bold;
+    display: flex;
+    gap: 8px;
+}
+
+.calendar__btn { 
+    cursor: pointer; 
+    padding: 8px 12px; 
+    user-select: none; 
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+    font-size: 0.9rem;
+}
+
+.calendar__btn:hover {
+    background-color: #4c5265;
+}
+
+.calendar-week { 
+    display: grid; 
+    grid-template-columns: repeat(7, 1fr); 
+    background: #f8f9fa;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.calendar__day { 
+    font-weight: bold; 
+    font-size: 0.85rem; 
+    padding: 12px 0; 
+    text-align: center;
+    color: #6c757d;
+}
+
+.calendar__dates { 
+    display: grid; 
+    grid-template-columns: repeat(7, 1fr); 
+    padding: 10px;
+    gap: 4px;
+}
+
+.calendar__item { 
+    height: 45px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer; 
+    font-size: 0.95rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.calendar__item:hover:not(:empty) {
+    background-color: #e9ecef;
+}
+
+/* Estilo simétrico para el día actual */
+.today { 
+    background-color: #007bff; 
+    color: white !important; 
+    font-weight: bold;
+    border-radius: 50%; 
+    width: 36px;
+    height: 36px;
+    margin: auto; /* Centra el círculo en su celda grid */
+}
+
+.today:hover {
+    background-color: #0056b3 !important;
+}
+
+/* Estilo para feriados: en lugar de un borde, usamos color y un sutil indicador */
+.holiday { 
+    color: #d9534f; 
+    font-weight: bold; 
+}
+
+.holiday::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    width: 6px;
+    height: 6px;
+    background-color: #d9534f;
+    border-radius: 50%;
+}
+
+.today.holiday::after {
+    background-color: #ffffff; /* Si es feriado y es hoy, el punto es blanco */
+}
